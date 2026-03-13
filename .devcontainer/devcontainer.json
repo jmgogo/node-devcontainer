@@ -1,9 +1,11 @@
 {
     "name": "node",
-    "dockerComposeFile": [
-        "./compose.yaml"
-    ],
-    "service": "node-devcontainer",
+    "build": {
+        "dockerfile": "Dockerfile",
+        "args": {
+            "VARIANT": "latest"
+        }
+    },
     "workspaceFolder": "/home/node/workspace",
     "customizations": {
         "vscode": {
@@ -22,5 +24,4 @@
             ]
         }
     },
-    "shutdownAction": "stopCompose"
 }

@@ -13,8 +13,20 @@ services:
       - ../.devcontainer/:/home/node/workspace/.devcontainer/
       # bind workspace volume to clone node projects
       - node-devcontainer:/home/node/workspace/
+  postgres-db:
+    image: postgres:18
+    restart: unless-stopped
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_DB: postgres
 
 volumes:
   node-devcontainer:
     name: node-workspace
+    driver: local
+  postgres-data:
+    name: node-pg-data
     driver: local
